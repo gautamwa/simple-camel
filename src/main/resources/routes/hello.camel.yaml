@@ -1,0 +1,15 @@
+- route:
+    id: hello-timer
+    from:
+      uri: "timer:hello?period=5000"
+      steps:
+        - log:
+            message: "Hello World from Camel + Quarkus!"
+
+- route:
+    id: hello-rest
+    from:
+      uri: "platform-http:/hello"
+      steps:
+        - setBody:
+            constant: "Hello from Camel + Quarkus!"
